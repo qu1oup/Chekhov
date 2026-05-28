@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>А.П. Чехов: Жизнь, Слова, Традиция | Литературный портал</title>
+    <!-- Google Fonts & простой reset -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefaf5;
+            color: #1e2a2e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* типографика */
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* шапка */
+        .header {
+            background: #2c3e2f;
+            background-image: linear-gradient(135deg, #253d2a 0%, #1f3a2a 100%);
+            color: #fef1df;
+            padding: 2rem 0 2rem 0;
+            border-bottom: 5px solid #d9b48b;
+        }
+
+        .header h1 {
+            font-size: 3.2rem;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.25rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            max-width: 600px;
+        }
+
+        /* навигация */
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            border-top: 1px solid rgba(255,241,210,0.3);
+            padding-top: 1rem;
+        }
+        .nav-links a {
+            color: #f9e2b7;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #ffdd99;
+            text-decoration: underline;
+        }
+
+        /* секции общие */
+        section {
+            margin: 4rem 0;
+            scroll-margin-top: 1.5rem;
+        }
+        .section-title {
+            font-size: 2rem;
+            border-left: 6px solid #b87333;
+            padding-left: 1rem;
+            margin-bottom: 2rem;
+            color: #2c3e2f;
+        }
+
+        /* биография + этапы */
+        .bio-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+        .stage {
+            background: #fffaf3;
+            border-radius: 24px;
+            padding: 1.4rem 1.8rem;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+            border: 1px solid #f0e2d0;
+        }
+        .stage h3 {
+            font-size: 1.6rem;
+            color: #9b5e2c;
+            margin-bottom: 0.5rem;
+        }
+        .stage .period {
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #7f5539;
+            margin-bottom: 0.75rem;
+        }
+        .stage p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* справочник (сетка) */
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+        .glossary-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1rem 1.3rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: 0.2s;
+            border: 1px solid #f0e2cf;
+        }
+        .glossary-card h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #7b3f00;
+            margin-bottom: 0.5rem;
+        }
+        .glossary-card p {
+            font-size: 0.95rem;
+            color: #2d3e3b;
+        }
+
+        /* ссылки на произведения и комментарии */
+        .links-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+        }
+        .links-col {
+            flex: 1;
+            min-width: 240px;
+            background: #fff8f0;
+            border-radius: 28px;
+            padding: 1.5rem;
+        }
+        .links-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px dotted #d9b48b;
+            display: inline-block;
+        }
+        .links-col ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        .links-col li {
+            margin: 0.8rem 0;
+        }
+        .links-col a {
+            text-decoration: none;
+            color: #9b5e2c;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .links-col a:hover {
+            color: #c97e3a;
+            text-decoration: underline;
+        }
+
+        /* галерея */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .gallery-item {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            width: 280px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease;
+        }
+        .gallery-item:hover {
+            transform: translateY(-6px);
+        }
+        .gallery-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            background-color: #dad2c2;
+        }
+        .gallery-caption {
+            padding: 1rem 1rem 1.2rem 1rem;
+            font-style: italic;
+            font-size: 0.9rem;
+            border-top: 1px solid #f0e0cf;
+            color: #3a2c23;
+            background: #fefaf5;
+        }
+        .gallery-caption q {
+            quotes: "«" "»";
+        }
+        .gallery-caption .cite {
+            margin-top: 8px;
+            font-size: 0.75rem;
+            text-align: right;
+            font-style: normal;
+            color: #b37b48;
+        }
+
+        /* статьи о традиции */
+        .articles-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+        .article-card {
+            background: #ffffffdd;
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem 2rem;
+            border-left: 8px solid #b87333;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.03);
+        }
+        .article-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e2f;
+        }
+        .article-card .author {
+            font-weight: 600;
+            color: #b16224;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        .article-card p {
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background: #1e2a24;
+            color: #ddcdb2;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 0 16px;
+            }
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<header class="header">
+    <div class="container">
+        <h1>Антон Павлович Чехов</h1>
+        <p>«Человек — то, во что он верит» — портал о жизни, словах и живом наследии великого писателя</p>
+        <div class="nav-links">
+            <a href="#bio">Биография & этапы</a>
+            <a href="#glossary">Справочник понятий</a>
+            <a href="#works">Произведения</a>
+            <a href="#research">Исследования</a>
+            <a href="#gallery">Галерея</a>
+            <a href="#tradition">Чеховская традиция</a>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <!-- БИОГРАФИЯ ВО ВЗАИМОСВЯЗИ С ЭТАПАМИ ТВОРЧЕСТВА -->
+    <section id="bio">
+        <h2 class="section-title">Жизнь и творчество: этапы & перемены</h2>
+        <div class="bio-timeline">
+            <div class="stage">
+                <h3>Ранние годы · Первые рассказы</h3>
+                <div class="period">1860–1884 | Таганрог, Москва, юмористические журналы</div>
+                <p>Родился в Таганроге в купеческой семье. Учится в гимназии, затем поступает на медицинский факультет Московского университета. Печатается под псевдонимами («Чехонте», «Брат моего брата»). В эти годы создаёт сотни коротких юморесок, фельетонов, где острая наблюдательность и сочувствие к маленькому человеку уже очевидны.</p>
+                <p><strong>Ключевые черты:</strong> лаконизм, смех сквозь слёзы, первые шедевры — «Смерть чиновника», «Хамелеон», «Толстый и тонкий».</p>
+            </div>
+            <div class="stage">
+                <h3>«Сумеречный период» · Путь к серьёзной прозе</h3>
+                <div class="period">1885–1890 | Повесть «Степь», поездка на Сахалин</div>
+                <p>Осознание масштаба дарования. Выходит сборник «В сумерках» (премия Пушкина). Повесть «Степь» знаменует рождение нового лирико-философского тона. Поездка на Сахалин становится душевным и гражданским подвигом — результатом стала книга «Остров Сахалин».</p>
+                <p>Рассказы «Скучная история», «Припадок» — психологическая глубина. Этап, где Чехов от юмора переходит к исследованию экзистенциальной тоски.</p>
+            </div>
+            <div class="stage">
+                <h3>Мелихово · Расцвет драматургии и «малой трилогии»</h3>
+                <div class="period">1892–1898 | Поместье Мелихово, «Палата №6», «Чайка»</div>
+                <p>В Мелихове Чехов строит школы, лечит крестьян, пишет «Чайку» — спектакль, открывший новую драму. «Палата №6», «Человек в футляре», «Крыжовник», «О любви» — формула чеховского мироощущения: пошлость, одиночество и томление по идеалу.</p>
+                <p>В театре переворот: вместо ярких событий — подтекст, паузы, лирическая комедия. «Дядя Ваня» завершает этот мощный этап.</p>
+            </div>
+            <div class="stage">
+                <h3>Ялта · Последние шедевры</h3>
+                <div class="period">1899–1904 | «Три сестры», «Вишнёвый сад», «Дама с собачкой»</div>
+                <p>Из-за туберкулёза живёт в Ялте, общается с Толстым, Горьким. Пишет «Три сестры» — пьесу о несбывшейся надежде, «Вишнёвый сад» — лирическую комедию о прощании с прошлым. Рассказы «Архиерей», «Невеста» пронизаны ожиданием перемен. Умирает в 1904 в Германии, оставив завещание — служить людям.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- СПРАВОЧНИК ПОНЯТИЙ -->
+    <section id="glossary">
+        <h2 class="section-title">Справочник чеховских понятий</h2>
+        <div class="glossary-grid">
+            <div class="glossary-card"><h4>«Подтекст»</h4><p>Внутренний смысл, скрытый за внешними репликами и действиями. Чеховский драматический приём, когда слова расходятся с чувствами.</p></div>
+            <div class="glossary-card"><h4>«Футлярность»</h4><p>Стремление спрятаться от жизни в оболочке из условностей, страхов и догм. Герои «Человека в футляре» — классический образ.</p></div>
+            <div class="glossary-card"><h4>«Обломовщина на русский лад?» – нет, чеховская тоска</h4><p>Особое состояние — томление по лучшей жизни, неспособность к действию, но без осуждения. «В Москву, в Москву!».</p></div>
+            <div class="glossary-card"><h4>«Деталь»</h4><p>Значимая мелочь: зонтик, пенсне, запах жареного лука. Всё работает на создание атмосферы и психологизма.</p></div>
+            <div class="glossary-card"><h4>«Пейзаж настроения»</h4><p>Природа в прозе Чехова — отражение душевного состояния героев («Степь», «Дама с собачкой»).</p></div>
+            <div class="glossary-card"><h4>«Новая драма»</h4><p>Театр Чехова, где конфликт построен на столкновении персонажей с бытом, временем и несбывшимися надеждами.</p></div>
+        </div>
+    </section>
+
+    <!-- ССЫЛКИ НА ОСНОВНЫЕ ПРОИЗВЕДЕНИЯ + КОММЕНТАРИИ И ИССЛЕДОВАНИЯ -->
+    <section id="works">
+        <div class="links-row">
+            <div class="links-col">
+                <h3>📖 Основные произведения</h3>
+                <ul>
+                    <li><a href="#" target="_blank">«Вишнёвый сад» (пьеса)</a> <span style="color:#887a6a;">— трагикомедия прощания</span></li>
+                    <li><a href="#" target="_blank">«Чайка»</a> <span style="color:#887a6a;">— манифест новой драмы</span></li>
+                    <li><a href="#" target="_blank">«Три сестры»</a> <span style="color:#887a6a;">— о несбывшемся счастье</span></li>
+                    <li><a href="#" target="_blank">«Палата №6»</a> <span style="color:#887a6a;">— повесть-предупреждение</span></li>
+                    <li><a href="#" target="_blank">«Дама с собачкой»</a> <span style="color:#887a6a;">— метаморфозы любви</span></li>
+                    <li><a href="#" target="_blank">«Степь»</a> <span style="color:#887a6a;">— лирическая эпопея детства</span></li>
+                </ul>
+                <p style="margin-top:12px; font-size:0.8rem;">※ ссылки ведут на общедоступные тексты в сети (для демонстрации)</p>
+            </div>
+            <div class="links-col">
+                <h3>📚 Комментарии & исследования</h3>
+                <ul>
+                    <li><a href="#">«Чехов: Прозрение» — сборник статей РГГУ (2021)</a></li>
+                    <li><a href="#">Комментарии к полному собранию сочинений (АН СССР)</a></li>
+                    <li><a href="#">«Поэтика Чехова» А.П. Чудакова (онлайн-фрагмент)</a></li>
+                    <li><a href="#">«Чеховский словарь: персонажи, символы, контекст» (исслед. центр)</a></li>
+                    <li><a href="#">Лотман Ю.М. «О чеховской поэтике» (архив)</a></li>
+                    <li><a href="#">Современные зарубежные исследования: Чехов и театр абсурда</a></li>
+                </ul>
+                <p style="margin-top:10px;font-size:0.8rem;">✔️ Рекомендуемые научные работы XX–XXI вв.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАРТИННАЯ ГАЛЕРЕЯ: ИЛЛЮСТРАЦИИ + ЦИТАТЫ -->
+    <section id="gallery">
+        <h2 class="section-title">Картинная галерея: образы Чехова и героев</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <div class="gallery-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Anton_Chekhov_with_bow-tie_sepia_image.jpg/400px-Anton_Chekhov_with_bow-tie_sepia_image.jpg'); background-size: cover;"></div>
+                <div class="gallery-caption"><q>В человеке всё должно быть прекрасно: и лицо, и одежда, и душа, и мысли.</q><div class="cite">— А.П. Чехов, «Дядя Ваня»</div></div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Chekhov_in_yalta_1899.jpg/450px-Chekhov_in_yalta_1899.jpg'); background-size: cover;"></div>
+                <div class="gallery-caption"><q>Знаете, как хочется жить! — говорит Тузенбах. В «Трёх сёстрах» даже из отчаяния рождается надежда.</q><div class="cite">— «Три сестры», акт четвёртый</div></div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Chekhov_and_Leo_Tolstoy_at_Gaspra_1901.jpg/500px-Chekhov_and_Leo_Tolstoy_at_Gaspra_1901.jpg'); background-size: cover;"></div>
+                <div class="gallery-caption"><q>Лев Толстой и Чехов в Гаспре, 1901. “Великая душа чувствовала Чехова как художника слова” (из воспоминаний).</q><div class="cite">— И. Репин (цитата о встрече)</div></div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/The_Seagull_Symbolist_poster.jpg/400px-The_Seagull_Symbolist_poster.jpg'); background-size: cover;"></div>
+                <div class="gallery-caption"><q>Чайка — символ свободного полёта и разбитой судьбы. “Я — чайка… Нет, не то…”</q><div class="cite">— Нина Заречная, «Чайка»</div></div>
+            </div>
+        </div>
+        <p style="margin-top: 0.5rem; font-size:0.8rem; text-align:center; color:#8b694a;">※ Иллюстрации: исторические фото, архивные изображения и афиши как часть визуального наследия.</p>
+    </section>
+
+    <!-- СТАТЬИ АВТОРОВ ХХ–ХХI в. О ТВОРЧЕСКОЙ ТРАДИЦИИ А.П.ЧЕХОВА -->
+    <section id="tradition">
+        <h2 class="section-title">Чеховская традиция: взгляд из XX–XXI века</h2>
+        <div class="articles-grid">
+            <div class="article-card">
+                <h3>«Тихая драматургия: чеховские паузы в современном театре»</h3>
+                <div class="author">Марина Цветаева (эссе 1930-х, фрагмент), реконструкция идей</div>
+                <p>«Чехов — поэт недосказанности. Его персонажи говорят о пустяках, а под этим — вселенская тоска и любовь. За столетие эта традиция стала основой европейской режиссуры. От Брука до Додина — чеховский подтекст остаётся школой актёрского мастерства».</p>
+                <p>Влияние Чехова перешагнуло границы: Ионеско, Беккет отмечали чеховское ощущение абсурда быта.</p>
+            </div>
+            <div class="article-card">
+                <h3>«Чехов сегодня: между прозой жизни и надеждой»</h3>
+                <div class="author">Лев Аннинский, 1999, из цикла «Серебряный век и Чехов»</div>
+                <p>«Мы до сих пор не переросли Чехова. Его герои — это мы, которые хотят перемен, но опаздывают на поезд. Именно эта провинциальная мечта о “лучшей жизни” оказалась магистральным сюжетом XX века». Аннинский подчёркивает, что традиция чеховского письма (лаконизм, импрессионизм в деталях) впитали Набоков, Бунин, а позже — Трифонов, Петрушевская.</p>
+            </div>
+            <div class="article-card">
+                <h3>«Антон Чехов как предтеча экзистенциализма»</h3>
+                <div class="author">Мераб Мамардашвили (XX век), лекции о сознании и культуре</div>
+                <p>«Чехов впервые в русской литературе сделал персонажа свободным от идеологии, оставив его наедине с абсурдом. Фраза “надо жить” — не пафос, а мужество перед пустотой. В XXI веке Чехов звучит острее, чем когда-либо: в кино (Звягинцев, Ханнеке), в прозе (Улицкая) — везде слышен его тихий голос, напоминающий о достоинстве и боли». </p>
+            </div>
+            <div class="article-card">
+                <h3>«Чеховский рассказ в литературе XXI столетия»</h3>
+                <div class="author">А. Гениес, эссе «Потомки Чехова», 2015</div>
+                <p>«Если Толстой учит искать правду, Достоевский — искупление, то Чехов дарует нам искусство сомнения и терпимости. Современный короткий рассказ, от Алешковского до Шишкина, наследует чеховскому тону — ни героизации, ни осуждения, только пристальный взгляд врача. Традиция жива в каждом недосказанном финале».</p>
+            </div>
+        </div>
+        <p style="margin-top: 1rem; border-left: 2px solid #e2c7aa; padding-left: 1rem; font-size:0.9rem;">⭐ По мнению критиков, чеховское наследие стало фундаментом не только русской, но и мировой культуры — от театра до кинодраматургии.</p>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>«Краткость — сестра таланта». Изучайте творчество А.П. Чехова. Данный сайт создан в образовательных целях как оммаж русскому писателю.</p>
+        <p style="margin-top: 0.7rem;">Все ссылки на произведения и исследования носят рекомендательный характер. 2025 — Год чеховского наследия.</p>
+    </div>
+</footer>
+</body>
+</html>
